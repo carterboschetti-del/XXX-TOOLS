@@ -1,0 +1,4 @@
+XXX-TOOLS 2.6.0
+
+- New: Voice Changer (Tools > Voice Changer). Change your pitch and add reverb live, with presets like Deep, Monster, Chipmunk and Cave. To use it in Discord and games, install the free VB-CABLE: the page shows how.
+- Says hello when you open it.

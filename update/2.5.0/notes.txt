@@ -1,0 +1,6 @@
+XXX-TOOLS 2.5.0
+
+- Updates itself: XXX-TOOLS now checks for new versions online every few hours and installs them by itself. No more downloading new versions by hand.
+- Settings > Updates shows when it last checked and has a "Check now" button.
+- Tools > Timer Resolution: smoother frame pacing and lower input delay, with Auto-tune to find the best value for your PC.
+- The mouse DPI card on the Auto Clicker page was removed.

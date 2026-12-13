@@ -1,0 +1,4 @@
+XXX-TOOLS 2.5.1
+
+- Says hello when you open it, then the message fades away.
+- First version delivered by the new automatic updates.

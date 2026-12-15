@@ -1,0 +1,5 @@
+XXX-TOOLS 2.7.1
+
+- New: Fortnite server list (Network > Lower ping > Fortnite). Tests your ping to every Fortnite server location and tells you which Matchmaking Region and Subregion to pick.
+- New: Roblox servers you've played on, with your ping to each. Press Join to go back to the best one.
+- Valorant: step-by-step help for picking the lowest-ping servers in Valorant's own Server Select.

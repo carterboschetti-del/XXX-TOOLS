@@ -1,0 +1,8 @@
+XXX-TOOLS 2.7.0
+
+- New: Network > Lower ping. See your ping to the game server, your router and your internet provider live, and what's causing lag (Wi-Fi, your provider, or the route).
+- New: Find a better server (Roblox). Tries other servers of the game you're in and puts you in the one with the lowest ping.
+- New: A lag report after every game, with where the lag spikes came from.
+- New: Route check. Every stop to the game server and how much ping each part adds. It also tells you when a paid ping booster could really help.
+- New: Busy-home test. Shows how much your ping jumps when someone downloads or streams, and how to fix it.
+- New: Game traffic priority. Marks your games' packets as top priority for routers and Wi-Fi that support it.

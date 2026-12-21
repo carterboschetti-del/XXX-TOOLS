@@ -11,7 +11,6 @@
 #include "../core/input.h"
 #include "../core/shader.h"
 #include "../core/timer.h"
-#include "../core/voice.h"
 #include "imgui_internal.h"
 #include <algorithm>
 #include <atomic>
@@ -176,7 +175,6 @@ static void Sidebar() {
     BoostStatus bs = GetBoostStatus();
     ShaderHostInfo sh = GetShaderHostInfo();
     TimerResInfo ti = GetTimerResInfo();
-    bool voiceOn = GetVoiceStatus().running;
 
     struct Item { int page; unsigned icon; const char* label; std::string badge; ImU32 badgeCol; };
     Item items[] = {
@@ -188,7 +186,6 @@ static void Sidebar() {
         {PAGE_STARTUP, IC_STARTUP, "Startup Apps", "", 0},
         {PAGE_CLICKER, IC_MOUSE, "Auto Clicker", cs.running ? "ON" : "", col::accentHi},
         {PAGE_MACROS, IC_KEYBOARD, "Macros", ms.recording ? "REC" : ms.playing ? "ON" : "", col::accentHi},
-        {PAGE_VOICE, IC_MIC, "Voice Changer", voiceOn ? "ON" : "", col::accentHi},
         {PAGE_TIMER, IC_TIMER, "Timer Resolution", ti.holding ? "ON" : "", col::accentHi},
         {PAGE_SHADERS, IC_SHADER, "Shaders", sh.showing.empty() ? "" : "ON", col::accentHi},
         {PAGE_THEMES, IC_THEME, "Themes", "", 0},
@@ -377,7 +374,6 @@ void Frame() {
     case PAGE_SHADERS: PageShaders(); break;
     case PAGE_THEMES: PageThemes(); break;
     case PAGE_TIMER: PageTimer(); break;
-    case PAGE_VOICE: PageVoice(); break;
     default: PageHome(); break;
     }
     ImGui::PopID();

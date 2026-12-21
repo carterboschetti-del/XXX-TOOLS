@@ -19,7 +19,6 @@ void PageSettings();
 void PageShaders();
 void PageThemes();
 void PageTimer();
-void PageVoice();
 
 // Shared between pages
 void ApplyHealthFix(const HealthItem& item);

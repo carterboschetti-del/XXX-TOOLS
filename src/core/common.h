@@ -31,7 +31,6 @@ enum PageId {
     PAGE_CLICKER, PAGE_MACROS, PAGE_SPECS, PAGE_SETTINGS,
     PAGE_SHADERS, PAGE_THEMES,   // added in 2.0 (kept at the end so a saved "last page" number still means the same page)
     PAGE_TIMER,                  // added in 2.2
-    PAGE_VOICE,                  // added in 2.6
     PAGE_COUNT
 };
 

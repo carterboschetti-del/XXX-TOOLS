@@ -12,7 +12,6 @@
 #include "../core/input.h"
 #include "../core/shader.h"
 #include "../core/timer.h"
-#include "../core/voice.h"
 #include "internal.h"
 #include "../ui/ui.h"
 #include "imgui.h"
@@ -207,8 +206,6 @@ void UnregisterAllHotkeys() {
     UnregisterHotKey(g_mainWnd, HK_CLICKER);
     UnregisterHotKey(g_mainWnd, HK_MACRO_PLAY);
     UnregisterHotKey(g_mainWnd, HK_MACRO_REC);
-    UnregisterHotKey(g_mainWnd, HK_VOICE_TOGGLE);
-    for (int i = 0; i < (int)VoicePresets().size(); i++) UnregisterHotKey(g_mainWnd, HK_VOICE_BASE + i);
 }
 
 bool IsModifierVk(int vk) {
@@ -223,8 +220,7 @@ bool HandleCaptureKey(WPARAM wParam) {
     int vk = (int)wParam;
     if (vk == VK_ESCAPE) { CancelKeyCapture(); return true; }
     bool hotkeySlot = slot == HK_CLICKER || slot == HK_MACRO_PLAY || slot == HK_MACRO_REC || slot == HK_SHADER_TOGGLE ||
-                      slot == HK_SHADER_NEXT || slot == HK_VOICE_TOGGLE ||
-                      (slot >= HK_VOICE_BASE && slot < HK_VOICE_BASE + (int)VoicePresets().size());
+                      slot == HK_SHADER_NEXT;
     if (hotkeySlot && IsModifierVk(vk)) return true;   // wait for the real key
     int mods = 0;
     if (hotkeySlot) {
@@ -244,9 +240,6 @@ bool HandleCaptureKey(WPARAM wParam) {
         if (slot == HK_CLICKER) { c.hkClickerVk = vk; c.hkClickerMods = mods; }
         if (slot == HK_MACRO_PLAY) { c.hkMacroPlayVk = vk; c.hkMacroPlayMods = mods; }
         if (slot == HK_MACRO_REC) { c.hkMacroRecVk = vk; c.hkMacroRecMods = mods; }
-        if (slot == HK_VOICE_TOGGLE) { c.hkVoiceVk = vk; c.hkVoiceMods = mods; }
-        if (slot >= HK_VOICE_BASE && slot < HK_VOICE_BASE + (int)VoicePresets().size())
-            c.voiceKeys = VoiceKeySet(c.voiceKeys, VoicePresets()[slot - HK_VOICE_BASE].name, vk, mods);
         MarkSettingsDirty();
     }
     g_captureSlot = 0;
@@ -284,11 +277,6 @@ LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         if (wParam == HK_CLICKER) ClickerToggle();
         else if (wParam == HK_MACRO_PLAY) MacroHotkeyPlay();
         else if (wParam == HK_MACRO_REC) MacroHotkeyRecord();
-        else if (wParam == HK_VOICE_TOGGLE) VoiceHotkeyToggle();
-        else if ((int)wParam >= HK_VOICE_BASE && (int)wParam < HK_VOICE_BASE + (int)VoicePresets().size()) {
-            ApplyVoicePreset((int)wParam - HK_VOICE_BASE);
-            g_pendingFrames = 4;
-        }
         g_pendingFrames = 4;
         return 0;
     case WM_APP_TRAY:
@@ -323,7 +311,6 @@ LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             if (WifiGamingModeOn()) SetWifiGamingMode(false, false, nullptr);
             RevertPendingRefresh();
             TimerResShutdown();
-            VoiceStop();
             SaveSettings();
         }
         return 0;
@@ -506,12 +493,7 @@ void ReregisterHotkeys() {
         {HK_CLICKER, c.hkClickerVk, c.hkClickerMods},
         {HK_MACRO_PLAY, c.hkMacroPlayVk, c.hkMacroPlayMods},
         {HK_MACRO_REC, c.hkMacroRecVk, c.hkMacroRecMods},
-        {HK_VOICE_TOGGLE, c.hkVoiceVk, c.hkVoiceMods},
     };
-    for (int i = 0; i < (int)VoicePresets().size(); i++) {
-        int vk = 0, mods = 0;
-        if (VoiceKeyGet(c.voiceKeys, VoicePresets()[i].name, vk, mods)) list.push_back({HK_VOICE_BASE + i, vk, mods});
-    }
     for (auto& h : list) {
         if (!h.vk) continue;
         if (!RegisterHotKey(g_mainWnd, h.id, (UINT)h.mods | MOD_NOREPEAT, (UINT)h.vk)) {
@@ -690,7 +672,6 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR cmdLine, int) {
     if (CfgSnapshot().firstRunDone) StartHealthCheck();
     std::thread([] { ShaderSync(); }).detach();   // make sure the Shaders helper runs (and is this version) if it's used
     StartUpdateWatcher();
-    StartVoiceAtLaunch();   // Voice Changer: back on if it was on
 
     if (startHidden) g_hidden = true;
     else {
@@ -777,7 +758,6 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR cmdLine, int) {
     if (WifiGamingModeOn()) SetWifiGamingMode(false, false, nullptr);
     RevertPendingRefresh();
     TimerResShutdown();
-    VoiceStop();
     internal::ShaderAppClosing();
     UnregisterAllHotkeys();
     Shell_NotifyIconW(NIM_DELETE, &g_nid);

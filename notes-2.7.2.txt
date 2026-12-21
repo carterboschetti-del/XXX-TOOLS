@@ -1,5 +1,0 @@
-Voice Changer, rebuilt:
-- Natural-sounding voices: a new pitch engine keeps the shape of your voice, so lower and higher voices sound like a real person instead of a robot or chipmunk.
-- 19 voices in a grid, sorted by type (Human, Fun, Monsters, Devices, Places): Deep, Girl, Boy, Man, Squeaker, Chipmunk, Giant, Alien, Whisper, Monster, Demon, Robot, Radio, Phone, Megaphone, Cave, Arena, Bathroom.
-- New sliders: Voice size, Bass, Mid and Treble, plus effects (Robot, Radio, Alien, Phone, Megaphone, Whisper).
-- Favorites, a shortcut key for each voice, and an on/off shortcut that work while you're in a game.

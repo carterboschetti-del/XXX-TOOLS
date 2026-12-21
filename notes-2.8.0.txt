@@ -1,0 +1,7 @@
+XXX-TOOLS 2.8.0
+
+- New: Aim Test (Tools > Aim Test). An aim trainer that also finds your best Valorant sensitivity.
+- Sens test: hit targets, then follow a moving dot. You get a recommended sens from how often you overshoot or stop short, plus your eDPI and how far your mouse moves for a full turn.
+- Free range: three maps (Flick range, Spread range, Tracking room), target shapes, sizes and colors, and timed score runs with personal bests that are saved.
+- Turns the view exactly like Valorant does (0.07 degrees per mouse count times your sens, 103 degree view), using your mouse's raw input.
+- Paste your Valorant crosshair code to use your own crosshair.
